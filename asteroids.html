@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Asteroids Simulation - ASTRA</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="lang.js" defer></script>
+</head>
+
+<body>
+  <!-- الهيدر -->
+  <header>
+    <nav>
+      <div class="top-buttons">
+        <a href="about.html" class="btn" data-en="About" data-ar="حول">About</a>
+        <a href="public.html" class="btn" data-en="Public" data-ar="العامة">Public</a>
+        <a href="experts.html" class="btn" data-en="Experts & Decision Makers" data-ar="الخبراء وصناع القرار">Experts & Decision Makers</a>
+        <button id="langBtn" class="btn" data-en="AR" data-ar="EN">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- زرار الرجوع -->
+  <a href="index.html" class="back-arrow" data-en="⬅ Back" data-ar="⬅ رجوع">⬅ Back</a>
+
+  <!-- زرار فيديوهات المحاكاة -->
+  <div class="bottom-buttons">
+    <a href="https://youtube.com/channel/UC-sAO4qQvhp8F_AL4NYaEcQ?si=iDJBdnSTZX_yUll5" target="_blank" class="btn"
+       data-en="See Simulation Videos" data-ar="شاهد فيديوهات المحاكاة">
+       See Simulation Videos
+    </a>
+  </div>
+
+  <!-- جزء الخريطة -->
+  <section class="map-section">
+    <!-- Sidebar -->
+  <div class="sidebar">
+    <h3>Filter by Diameter</h3>
+    <select id="filter">
+      <option value="all">All Asteroids</option>
+      <option value="high">High Risk (D > 300,000 m)</option>
+      <option value="medium">Medium Risk (100,000 - 300,000 m)</option>
+      <option value="low">Low Risk (D < 100,000 m)</option>
+    </select>
+    <h2 data-en="Asteroids Simulation" data-ar="محاكاة الكويكبات">Asteroids Simulation</h2>
+    <div id="map"></div>
+  </section>
+
+  <!-- مكتبة Leaflet -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <!-- <script src="script.js"></script> -->
+  <script src="asteroids.js"></script>
+</body>
+</html>

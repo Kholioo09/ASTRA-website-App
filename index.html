@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>ASTRA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="lang.js" defer></script>
+</head>
+
+<body>
+  <!-- لوجو فوق شمال -->
+  <div class="logo">
+    <img src="logo.png" alt="Logo" class="logo" style="display:none;">
+
+  </div>
+
+  <!-- الهيدر -->
+  <header>
+    <nav>
+      <div class="top-buttons">
+        <a href="about.html" class="btn" data-en="About" data-ar="حول">About</a>
+        <a href="./new/index.html" class="btn" data-en="Public" data-ar="العامة">Public</a>
+        <a href="experts.html" class="btn" data-en="Experts & Decision Makers" data-ar="الخبراء وصناع القرار">Experts & Decision Makers</a>
+        <button id="langBtn" class="btn" data-en="AR" data-ar="EN">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- واجهة الموقع -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <p id="tagline" data-en="Your Gateway to the Stars" data-ar="بوابتك إلى النجوم"></p>
+      <h1 class="title" data-en="ASTRA" data-ar="ASTRA">ASTRA</h1>
+      <p class="subtitle" data-en="A meteor beautifies the sky, and our goal is to keep it that way"
+         data-ar="شهاب يزين السماء وهدفنا أن يبقى كذلك">شهاب يزين السماء وهدفنا أن يبقى كذلك</p>
+
+      <!-- الزرار الجديد بدل السهم -->
+      <button class="impact-btn"
+              onclick="goToAsteroids()"
+              data-en="See the impact simulation"
+              data-ar="شاهد محاكاة الاصطدام">
+        See the impact simulation
+      </button>
+    </div>
+  </section>
+
+  <!-- خلفية النجوم -->
+  <canvas id="stars"></canvas>
+  <script src="stars.js"></script>
+
+  <!-- انيميشن للانتقال -->
+  <script>
+    function goToAsteroids() {
+      document.body.classList.add("fade-out");
+      setTimeout(() => {
+        window.location.href = "asteroids.html";
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

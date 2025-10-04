@@ -1,0 +1,331 @@
+/* تنسيق الصفحة الرئيسية */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: "Cairo", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* قسم الواجهة */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url("77abc04e-9fb6-4cea-9a7c-9d7864b4fa53.jpg") no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+  position: relative;
+  color: white;
+  z-index: 2;
+}
+
+.title {
+  font-size: 80px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px cyan;
+}
+
+.subtitle {
+  font-size: 24px;
+  margin: 20px 0;
+  text-shadow: 0 0 10px #ffcc00;
+}
+
+.arrow {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 40px;
+  color: white;
+  text-decoration: none;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* صفحة الخريطة */
+.map-section {
+  padding: 20px;
+  text-align: center;
+  background: #0d0d0d;
+  color: white;
+}
+
+#map {
+  width: 100%;
+  height: 90vh;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+/* خلفية النجوم */
+#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+/* شعار ASTRA */
+.title {
+  font-size: 80px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px cyan, 0 0 40px blue, 0 0 60px purple;
+  animation: glow 4s ease-in-out infinite, pulse 2s ease-in-out infinite;
+}
+
+/* Animation للنيون */
+@keyframes glow {
+  0% { text-shadow: 0 0 20px cyan, 0 0 40px blue, 0 0 60px purple; color: cyan; }
+  50% { text-shadow: 0 0 30px magenta, 0 0 60px violet, 0 0 90px pink; color: magenta; }
+  100% { text-shadow: 0 0 20px cyan, 0 0 40px blue, 0 0 60px purple; color: cyan; }
+}
+
+/* Animation نبض */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+/* خلفية الصفحة الرئيسية متحركة */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url("https://www.solarsystemscope.com/textures/download/2k_stars.jpg") no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  animation: backgroundMove 60s linear infinite;
+}
+
+@keyframes backgroundMove {
+  from { background-position: 0 0; }
+  to { background-position: 10000px 0; }
+}
+
+/* Animation للجملة */
+.subtitle {
+  font-size: 24px;
+  margin: 20px 0;
+  text-shadow: 0 0 10px #ffcc00;
+  opacity: 0;
+  animation: fadeIn 3s ease forwards, typing 6s steps(40, end) 1s forwards;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #ffcc00;
+  width: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+.logo {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+}
+
+.logo img {
+  height: 80px;   /* كبرنا الحجم */
+  width: auto;    /* يحافظ على النسبة */
+  filter: drop-shadow(0 0 5px rgba(255,255,255,0.7)); /* يديه وضوح ولمعة */
+}
+.top-buttons {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+}
+/* تعديل الأزرار في الجزء العلوي */
+.top-buttons .btn {
+  padding: 6px 12px;         /* أصغر padding */
+  font-size: 14px;           /* حجم خط أصغر */
+  font-weight: normal;       /* الخط العادي بدون تكبير */
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.2);  /* خلفية خفيفة */
+  color: white;
+  border-radius: 6px;        /* حواف دائرية صغيرة */
+  border: 1px solid white;   /* تحديد حدود الأزرار */
+  transition: 0.3s;
+  display: inline-block;     /* الأزرار تكون صغيرة وتترتب جنب بعض */
+  margin: 5px;               /* المسافة بين الأزرار */
+}
+
+/* تغيير الألوان عند التمرير */
+.top-buttons .btn:hover {
+  background: rgba(255, 255, 255, 0.3); /* عند المرور فوق الأزرار */
+  color: black;
+}
+
+/* عند الضغط على الأزرار */
+.top-buttons .btn:active {
+  background: rgba(0, 255, 136, 0.3);  /* تغيير اللون عند الضغط */
+}
+
+
+
+
+/* سهم الرجوع */
+.back-arrow {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 22px;
+  color: white;
+  background: rgba(0,0,0,0.6);
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.back-arrow:hover {
+  background: rgba(255,255,255,0.2);
+  color: cyan;
+}
+/* خلفية ثابتة من صورة */
+body {
+  margin: 0;
+  padding: 0;
+  background: url("space-bg.jpg") no-repeat center center fixed;
+  background-size: cover;
+  font-family: Arial, sans-serif;
+}
+.top-buttons {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000; /* يخلي الزرار يبان فوق الخلفية */
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #444;
+}
+.bottom-buttons {
+  position: absolute;
+  bottom: 20px; /* يخليه تحت */
+  left: 50%;
+  transform: translateX(-50%); /* يخليه في النص */
+  z-index: 1000; /* يخليه فوق أي محتوى */
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.btn:hover {
+  background: #444;
+}
+.top-buttons {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.top-buttons .btn {
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.top-buttons .btn:hover {
+  background: rgba(255,255,255,0.2);
+}
+.top-buttons {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 12px;
+}
+.top-buttons .btn {
+  background: rgba(255, 255, 255, 0.7); /* أبيض شفاف */
+  color: #000;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, 0.3); /* حدود خفيفة شفافة */
+  transition: all 0.3s ease;
+}
+
+.top-buttons .btn:hover {
+  background: rgba(255, 255, 255, 0.95); /* تقوى الشفافية عند المرور */
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+/* زرار محاكاة التأثير (مستوحى من ألوان ASTRA) */
+.impact-btn {
+  background: linear-gradient(135deg, #4a00e0, #8e2de2, #00c9ff);
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 14px 28px;
+  font-size: 20px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.4s ease-in-out;
+  margin-top: 25px;
+  box-shadow: 0 0 20px rgba(142, 45, 226, 0.6), 
+              0 0 40px rgba(0, 201, 255, 0.4);
+}
+
+.impact-btn:hover {
+  transform: scale(1.1) rotate(-1deg);
+  box-shadow: 0 0 25px rgba(142, 45, 226, 0.9), 
+              0 0 50px rgba(0, 201, 255, 0.6);
+}
+#stars {
+  position: fixed;      /* يملأ الشاشة كلها */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent !important;  /* يمنع أي خلفية سودة */
+  z-index: -1;          /* يبقى ورا كل العناصر */
+}
+

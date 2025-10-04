@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTRA - Asteroid Defense Initiative</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;700&family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language and Audio Controls -->
+    <div class="top-controls">
+        <div class="language-controls">
+            <button id="language-toggle" class="language-btn" data-lang="en">
+                <span class="flag">🇺🇸</span>
+                <span class="lang-text">English</span>
+            </button>
+        </div>
+        <div class="audio-controls">
+            <button id="audio-toggle" class="audio-btn">🔊</button>
+        </div>
+        <div class="nav-controls">
+            <button id="back-button" class="back-btn" data-translate="common.back">← Back</button>
+        </div>
+    </div>
+
+    <!-- Section 1: Cinematic Intro -->
+    <section id="intro" class="section active">
+        <div class="stars-background"><canvas id="intro-stars"></canvas></div>
+        <div class="intro-content">
+            <div class="intro-text">
+                <h1 class="fade-in-text" data-delay="1000" data-translate="intro.title">Throughout history, asteroids have struck Earth and changed the course of life.</h1>
+                <h2 class="fade-in-text" data-delay="3000" data-translate="intro.subtitle">Are you ready to face the next one?</h2>
+            </div>
+            <button id="start-challenge" class="glow-button fade-in-text" data-delay="5000" data-translate="intro.startButton">
+                🚀 Start the Challenge
+            </button>
+        </div>
+        <audio id="ambient-space" loop>
+            <source src="audio/space-ambient.mp3" type="audio/mpeg">
+        </audio>
+    </section>
+
+    <!-- Section 2: Past Impacts -->
+    <section id="past-impacts" class="section">
+        <div class="galaxy-background"><canvas id="impacts-stars"></canvas></div>
+        <div class="section-content">
+            <h2 class="section-title" data-translate="pastImpacts.title">Past Impacts That Changed History</h2>
+            <div class="impact-cards">
+                <div class="impact-card" data-impact="chelyabinsk">
+                    <div class="card-header">
+                        <h3 data-translate="pastImpacts.chelyabinsk.title">Chelyabinsk (2013)</h3>
+                        <div class="impact-icon">💥</div>
+                    </div>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <span class="label" data-translate="common.size">Size:</span>
+                            <span class="value">~20 m</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label" data-translate="common.speed">Speed:</span>
+                            <span class="value">~19 km/s</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label" data-translate="common.energy">Energy:</span>
+                            <span class="value" data-translate="pastImpacts.chelyabinsk.energy">500 kilotons TNT</span>
+                        </div>
+                        <div class="stat result">
+                            <span class="label" data-translate="common.result">Result:</span>
+                            <span class="value" data-translate="pastImpacts.chelyabinsk.result">1,200 injuries + broken windows</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-card" data-impact="tunguska">
+                    <div class="card-header">
+                        <h3 data-translate="pastImpacts.tunguska.title">Tunguska (1908)</h3>
+                        <div class="impact-icon">🔥</div>
+                    </div>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <span class="label" data-translate="common.size">Size:</span>
+                            <span class="value">~50 m</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label" data-translate="common.energy">Energy:</span>
+                            <span class="value" data-translate="pastImpacts.tunguska.energy">10-15 megatons TNT</span>
+                        </div>
+                        <div class="stat result">
+                            <span class="label" data-translate="common.result">Result:</span>
+                            <span class="value" data-translate="pastImpacts.tunguska.result">2,000 km² forest destroyed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-card" data-impact="chicxulub">
+                    <div class="card-header">
+                        <h3 data-translate="pastImpacts.chicxulub.title">Chicxulub (65 MYA)</h3>
+                        <div class="impact-icon">🦕</div>
+                    </div>
+                    <div class="card-stats">
+                        <div class="stat">
+                            <span class="label" data-translate="common.size">Size:</span>
+                            <span class="value">~10 km</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label" data-translate="common.energy">Energy:</span>
+                            <span class="value" data-translate="pastImpacts.chicxulub.energy">Hundreds of millions of megatons</span>
+                        </div>
+                        <div class="stat result">
+                            <span class="label" data-translate="common.result">Result:</span>
+                            <span class="value" data-translate="pastImpacts.chicxulub.result">Dinosaur extinction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="next-section-btn" data-target="neo-data" data-translate="pastImpacts.continueButton">Continue to Current Threats →</button>
+        </div>
+    </section>
+
+    <!-- Section 3: Upcoming NEOs -->
+    <section id="neo-data" class="section">
+        <div class="orbital-background">
+            <canvas id="orbital-canvas"></canvas>
+        </div>
+        <div class="section-content">
+            <h2 class="section-title" data-translate="neoData.title">Upcoming Near-Earth Objects</h2>
+            <div class="neo-categories">
+                <div class="neo-category" data-category="small">
+                    <div class="category-icon">🏈</div>
+                    <h3 data-translate="neoData.small.title">Small (~football field)</h3>
+                    <p data-translate="neoData.small.description">Local damage potential</p>
+                    <div class="threat-level low" data-translate="neoData.small.threat">Threat Level: Low</div>
+                </div>
+                <div class="neo-category" data-category="medium">
+                    <div class="category-icon">🏢</div>
+                    <h3 data-translate="neoData.medium.title">Medium (~300 m)</h3>
+                    <p data-translate="neoData.medium.description">Regional damage potential</p>
+                    <div class="threat-level medium" data-translate="neoData.medium.threat">Threat Level: Medium</div>
+                </div>
+                <div class="neo-category" data-category="large">
+                    <div class="category-icon">🏔️</div>
+                    <h3 data-translate="neoData.large.title">Large (~1 km+)</h3>
+                    <p data-translate="neoData.large.description">Global threat potential</p>
+                    <div class="threat-level high" data-translate="neoData.large.threat">Threat Level: High</div>
+                </div>
+            </div>
+            
+            <div class="featured-asteroid">
+                <h3 data-translate="neoData.featured.title">Featured: Apophis 2029</h3>
+                <div class="asteroid-data">
+                    <div class="data-point">
+                        <span class="label" data-translate="common.size">Size:</span>
+                        <span class="value">~370 m</span>
+                    </div>
+                    <div class="data-point">
+                        <span class="label" data-translate="common.speed">Speed:</span>
+                        <span class="value">30 km/s</span>
+                    </div>
+                    <div class="data-point">
+                        <span class="label" data-translate="neoData.featured.approach">Close Approach:</span>
+                        <span class="value">2029</span>
+                    </div>
+                    <div class="data-point">
+                        <span class="label" data-translate="neoData.featured.probability">Impact Probability:</span>
+                        <span class="value">&lt;1%</span>
+                    </div>
+                </div>
+                <button class="select-asteroid-btn" data-asteroid="apophis" data-translate="neoData.featured.selectButton">Select for Defense Simulation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Defense Options -->
+    <section id="defense-options" class="section">
+        <div class="stars-background">
+            <canvas id="defense-stars"></canvas>
+        </div>
+        <div class="section-content">
+            <h2 class="section-title" data-translate="defenseOptions.title">Choose Your Defense Method</h2>
+            <p class="section-subtitle" data-translate="defenseOptions.subtitle">Which method will you use to defend Earth?</p>
+            
+            <div class="defense-methods">
+                <div class="defense-method" data-method="nuclear">
+                    <div class="method-icon">🚀</div>
+                    <h3 data-translate="defenseOptions.nuclear.title">Nuclear Missile</h3>
+                    <p data-translate="defenseOptions.nuclear.description">High-energy explosive device</p>
+                    <div class="effectiveness">
+                        <span class="label" data-translate="defenseOptions.nuclear.bestFor">Best for:</span>
+                        <span class="value" data-translate="defenseOptions.nuclear.bestForValue">Small objects</span>
+                    </div>
+                    <div class="tooltip" data-translate="defenseOptions.nuclear.tooltip">
+                        Effective for fragmenting smaller asteroids, but may create multiple dangerous fragments for larger objects.
+                    </div>
+                </div>
+
+                <div class="defense-method" data-method="kinetic">
+                    <div class="method-icon">🛰️</div>
+                    <h3 data-translate="defenseOptions.kinetic.title">Kinetic Impact</h3>
+                    <p data-translate="defenseOptions.kinetic.description">Spacecraft collision to alter orbit</p>
+                    <div class="effectiveness">
+                        <span class="label" data-translate="defenseOptions.kinetic.bestFor">Best for:</span>
+                        <span class="value" data-translate="defenseOptions.kinetic.bestForValue">Medium to large objects</span>
+                    </div>
+                    <div class="tooltip" data-translate="defenseOptions.kinetic.tooltip">
+                        Changes asteroid's trajectory through momentum transfer. Requires early detection and precise timing.
+                    </div>
+                </div>
+
+                <div class="defense-method" data-method="laser">
+                    <div class="method-icon">🔦</div>
+                    <h3 data-translate="defenseOptions.laser.title">Space Laser</h3>
+                    <p data-translate="defenseOptions.laser.description">Focused energy beam</p>
+                    <div class="effectiveness">
+                        <span class="label" data-translate="defenseOptions.laser.status">Status:</span>
+                        <span class="value" data-translate="defenseOptions.laser.statusValue">Future concept</span>
+                    </div>
+                    <div class="tooltip" data-translate="defenseOptions.laser.tooltip">
+                        Theoretical method using concentrated laser energy to vaporize surface material and create thrust.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Simulation Outcome -->
+    <section id="simulation-outcome" class="section">
+        <div class="stars-background"><canvas id="finale-stars"></canvas></div>
+        <div class="section-content">
+            <h2 class="section-title" data-translate="simulationOutcome.title">Mission Result</h2>
+            <div class="simulation-container">
+                <div class="simulation-visual">
+                    <div id="outcome-animation"></div>
+                </div>
+                <div class="simulation-data">
+                    <h3 data-translate="simulationOutcome.summaryTitle">Mission Summary</h3>
+                    <div class="data-panel">
+                        <div class="data-row">
+                            <span class="label" data-translate="simulationOutcome.asteroid">Asteroid:</span>
+                            <span class="value" id="sim-asteroid">Apophis</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label" data-translate="common.size">Size:</span>
+                            <span class="value" id="sim-size">~370 m</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label" data-translate="common.energy">Energy:</span>
+                            <span class="value" id="sim-energy">1,200 megatons TNT</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="label" data-translate="simulationOutcome.methodUsed">Method Used:</span>
+                            <span class="value" id="sim-method">Kinetic Impact</span>
+                        </div>
+                        <div class="data-row outcome">
+                            <span class="label" data-translate="simulationOutcome.outcome">Outcome:</span>
+                            <span class="value" id="sim-outcome">Mission Successful ✅</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="next-section-btn" data-target="quiz" data-translate="simulationOutcome.continueButton">Continue to Knowledge Check →</button>
+        </div>
+    </section>
+
+    <!-- Section 6: Quiz -->
+    <section id="quiz" class="section">
+        <div class="stars-background"></div>
+        <div class="section-content">
+            <h2 class="section-title" data-translate="quiz.title">Knowledge Check</h2>
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <h3 data-translate="quiz.question">What was the name of the first mission that successfully changed an asteroid's orbit in 2022?</h3>
+                </div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-answer="dart" data-translate="quiz.options.dart">DART</button>
+                    <button class="quiz-option" data-answer="apollo" data-translate="quiz.options.apollo">Apollo</button>
+                    <button class="quiz-option" data-answer="orion" data-translate="quiz.options.orion">Orion</button>
+                </div>
+                <div class="quiz-result" id="quiz-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Finale -->
+    <section id="finale" class="section">
+        <div class="stars-background"></div>
+        <div class="section-content">
+            <div class="finale-text">
+                <h1 class="fade-in-text" data-translate="finale.mainText">From data... to decisions... to protecting Earth.</h1>
+                <h2 class="fade-in-text" data-translate="finale.subText">Together, we can make a difference.</h2>
+            </div>
+            <div class="finale-actions">
+                <button id="share-achievement" class="glow-button" data-translate="finale.shareButton">
+                    🌍 Share Your Achievement
+                </button>
+                <button id="learn-more" class="secondary-button" data-translate="finale.learnMoreButton">
+                    📚 Learn More
+                </button>
+            </div>
+            <div class="achievement-badge" id="achievement-badge">
+                <div class="badge-content">
+                    <div class="badge-icon">🛡️</div>
+                    <h3 data-translate="finale.badgeTitle">Earth Defender</h3>
+                    <p><span data-translate="finale.badgeText">I saved the planet from</span> <span id="saved-asteroid">Apophis</span></p>
+                    <div class="badge-date"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Visualization Popup -->
+    <div id="impact-popup" class="popup-overlay">
+        <div class="popup-content">
+            <button class="close-popup">&times;</button>
+            <div class="popup-header">
+                <h3 id="popup-title">Impact Visualization</h3>
+            </div>
+            <div class="popup-body">
+                <div class="impact-map" id="impact-map"></div>
+                <div class="impact-animation" id="impact-animation"></div>
+                <div class="impact-details" id="impact-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
